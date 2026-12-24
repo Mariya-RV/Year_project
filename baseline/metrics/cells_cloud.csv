@@ -1,0 +1,13 @@
+image_id,difficulty,model,tp,fp,fn,names,values,chars,edits
+easy_01,easy,cloud,12,0,0,12,12,467,0
+easy_02,easy,cloud,26,0,0,26,26,771,0
+easy_03,easy,cloud,14,0,0,14,14,520,0
+easy_04,easy,cloud,20,1,1,21,20,366,1
+easy_05,easy,cloud,14,0,0,14,14,160,0
+medium_01,medium,cloud,19,0,0,19,19,350,0
+medium_02,medium,cloud,18,1,1,18,19,241,1
+medium_03,medium,cloud,16,0,0,16,16,380,0
+medium_04,medium,cloud,16,2,2,18,16,330,2
+medium_05,medium,cloud,22,0,0,22,22,410,0
+hard_01,hard,cloud,15,4,0,15,15,400,268
+hard_02,hard,cloud,21,0,0,21,21,555,0

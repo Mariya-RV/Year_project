@@ -1,0 +1,15 @@
+# В сборку допускается только код сервиса и миграций.
+**
+!requirements.txt
+!alembic.ini
+!migrations/
+!migrations/**
+!medbot/
+!medbot/**
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/*.sqlite3*
+**/.DS_Store
+.venv/
+.git/

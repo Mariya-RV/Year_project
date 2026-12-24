@@ -1,0 +1,7 @@
+-r requirements.txt
+httpx==0.29.0
+ipykernel>=6
+matplotlib>=3.8
+pandas>=2.2
+pytest==9.2.0
+httpx2==2.18.2

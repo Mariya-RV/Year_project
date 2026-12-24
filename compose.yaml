@@ -1,0 +1,36 @@
+name: medbot
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: medbot
+      POSTGRES_DB: medbot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 scripts/init_env.py}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medbot -d medbot"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://medbot:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/medbot
+      MEDBOT_USERNAME: ${MEDBOT_USERNAME:-student}
+      MEDBOT_PASSWORD: ${MEDBOT_PASSWORD:?Run python3 scripts/init_env.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/init_env.py}
+      TOKEN_TTL_MINUTES: ${TOKEN_TTL_MINUTES:-30}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+volumes:
+  pgdata:

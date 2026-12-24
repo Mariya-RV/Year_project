@@ -1,0 +1,4 @@
+# Отдельное окружение CPython 3.12 для эксперимента ЧП3
+paddlepaddle==3.3.1
+paddleocr==3.8.0
+paddlex[ocr-core]==3.8.0

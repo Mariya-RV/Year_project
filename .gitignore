@@ -14,3 +14,13 @@ data/external_metadata.csv
 .env
 .env.*
 .DS_Store
+!.env.example
+.pytest_cache/
+*.sqlite3
+*.sqlite3-*
+# Локальные медицинские документы, имена оригиналов и разметка
+baseline/images/
+baseline/ground_truth/
+baseline/predictions/
+baseline/selected_images.csv
+baseline/golden_summary.csv

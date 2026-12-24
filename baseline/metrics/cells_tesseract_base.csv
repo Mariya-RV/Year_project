@@ -1,0 +1,13 @@
+image_id,difficulty,model,tp,fp,fn,names,values,chars,edits
+easy_01,easy,tesseract_base,0,0,12,0,0,467,467
+easy_02,easy,tesseract_base,0,1,26,0,0,771,753
+easy_03,easy,tesseract_base,0,0,14,0,0,520,520
+easy_04,easy,tesseract_base,10,8,11,10,18,366,169
+easy_05,easy,tesseract_base,13,0,1,13,13,160,14
+medium_01,medium,tesseract_base,6,13,13,17,8,350,44
+medium_02,medium,tesseract_base,14,4,5,15,17,241,22
+medium_03,medium,tesseract_base,10,3,6,10,12,380,123
+medium_04,medium,tesseract_base,12,1,6,12,13,330,143
+medium_05,medium,tesseract_base,12,2,10,12,14,410,217
+hard_01,hard,tesseract_base,6,8,9,7,12,400,56
+hard_02,hard,tesseract_base,14,6,7,15,17,555,75
