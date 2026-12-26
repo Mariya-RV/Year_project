@@ -1,16 +1,13 @@
 """Проверка входного документа, выбор OCR и операции с историей."""
 
 from io import BytesIO
-
 from fastapi import HTTPException
 from PIL import Image, ImageOps, UnidentifiedImageError
 from sqlalchemy.orm import Session
-
 from . import database, ocr, tesseract
 from .schemas import MAX_BYTES
 
 MAX_PIXELS = 20_000_000
-
 
 def validate_image(content: bytes) -> bytes:
     if not content:
@@ -33,9 +30,8 @@ def validate_image(content: bytes) -> bytes:
     except UnidentifiedImageError:
         raise HTTPException(415, "Не удалось распознать JPEG или PNG.") from None
     except (OSError, SyntaxError, ValueError):
-        raise HTTPException(400, "Повреждённое изображение.") from None
+        raise HTTPException(400, "Поврежденное изображение.") from None
     return content
-
 
 def recognize(content: bytes, engine: str) -> list[dict[str, str]]:
     image = validate_image(content)
@@ -48,12 +44,9 @@ def recognize(content: bytes, engine: str) -> list[dict[str, str]]:
     except TimeoutError:
         raise HTTPException(504, "Превышено время ожидания OCR.") from None
 
-
 def predict(db: Session, owner: str, engine: str, image: bytes) -> database.Prediction:
-    # Не открываем транзакцию на время работы OCR.
     pairs = recognize(image, engine)
     return database.save_prediction(db, owner, engine, pairs)
-
 
 def owned_prediction(db: Session, owner: str, prediction_id: int) -> database.Prediction:
     record = db.get(database.Prediction, prediction_id)

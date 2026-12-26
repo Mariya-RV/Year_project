@@ -9,12 +9,10 @@ from fastapi import HTTPException
 from .config import Settings
 from .schemas import Login, Token
 
-
 def unauthorized() -> HTTPException:
     return HTTPException(
         401, "Требуется действительная авторизация.", headers={"WWW-Authenticate": "Bearer"}
     )
-
 
 def issue_token(data: Login, config: Settings) -> Token:
     user_ok = compare_digest(data.username.encode(), config.medbot_username.encode())
@@ -32,7 +30,6 @@ def issue_token(data: Login, config: Settings) -> Token:
         algorithm="HS256",
     )
     return Token(access_token=token, expires_in=int(lifetime.total_seconds()))
-
 
 def verify_token(token: str, config: Settings) -> str:
     try:

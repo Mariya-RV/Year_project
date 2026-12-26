@@ -4,11 +4,9 @@ import base64
 import binascii
 from datetime import datetime, timezone
 from typing import Literal
-
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 
 MAX_BYTES = 10 * 1024 * 1024
-
 
 class Info(BaseModel):
     name: str
@@ -17,24 +15,20 @@ class Info(BaseModel):
     model: str
     max_bytes: int
 
-
 class Health(BaseModel):
     status: Literal["ok"] = "ok"
     engine: str
     swift_on_macos: bool
-
 
 class Login(BaseModel):
     model_config = ConfigDict(extra="forbid")
     username: str = Field(min_length=1, max_length=80)
     password: SecretStr = Field(min_length=1, max_length=256)
 
-
 class Token(BaseModel):
     access_token: str
     token_type: Literal["bearer"] = "bearer"
     expires_in: int = Field(description="Срок действия в секундах")
-
 
 class ForwardInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -56,16 +50,13 @@ class ForwardInput(BaseModel):
             raise ValueError("Недопустимый размер файла.")
         return value
 
-
 class Pair(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     name: str
     value: str
 
-
 class Extraction(BaseModel):
     results: list[Pair]
-
 
 class PredictionOut(Extraction):
     model_config = ConfigDict(from_attributes=True)
@@ -76,5 +67,4 @@ class PredictionOut(Extraction):
     @field_validator("created_at")
     @classmethod
     def utc(cls, value: datetime) -> datetime:
-        # SQLite теряет указание часового пояса при чтении сохранённых в UTC дат.
         return value if value.tzinfo else value.replace(tzinfo=timezone.utc)

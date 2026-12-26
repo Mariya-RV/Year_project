@@ -1,4 +1,4 @@
-"""Точка входа для Uvicorn. Схема базы создаётся отдельно через Alembic."""
+"""Точка входа для Uvicorn. Схема базы создается отдельно через Alembic."""
 
 from contextlib import asynccontextmanager
 
@@ -9,7 +9,6 @@ from sqlalchemy import create_engine
 
 from .config import Settings
 from .routes import router
-
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
@@ -44,6 +43,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     return app
-
 
 app = create_app()

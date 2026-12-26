@@ -1,13 +1,10 @@
 """Предобученный OCR в Linux. Преобразуем TSV Tesseract в блоки для общего парсера."""
 
 import subprocess
-
 from .ocr import extract_pairs
-
 
 class TesseractError(RuntimeError):
     pass
-
 
 def parse_tsv(text: str) -> list[dict]:
     boxes = []
@@ -27,7 +24,6 @@ def parse_tsv(text: str) -> list[dict]:
         x, y, w, h = map(int, fields[6:10])
         line_id = fields[1:5]
         word = fields[11].strip()
-        # Собираем соседние слова одной ячейки. Большой горизонтальный разрыв отделяет столбцы.
         if line_id == previous_line and x - right <= max(h, last_height) * 0.85:
             boxes[-1]["text"] += " " + word
             boxes[-1]["w"] = (x + w) / width - boxes[-1]["x"]
@@ -38,7 +34,6 @@ def parse_tsv(text: str) -> list[dict]:
         right, last_height = x + w, h
         previous_line = line_id
     return boxes
-
 
 def _pass(image: bytes, languages: str, mode: str) -> list[dict[str, str]]:
     try:
@@ -54,7 +49,6 @@ def _pass(image: bytes, languages: str, mode: str) -> list[dict[str, str]]:
         raise TimeoutError("Превышено время ожидания OCR.") from exc
     except (OSError, subprocess.CalledProcessError, ValueError) as exc:
         raise TesseractError("Не удалось выполнить распознавание Tesseract.") from exc
-
 
 def extract(image: bytes) -> list[dict[str, str]]:
     """При почти пустом результате повторить разбор как одноколоночной страницы."""

@@ -1,14 +1,12 @@
-"""Сравнение строк внутри страницы с учётом повторяющихся записей."""
+"""Сравнение строк внутри страницы с учетом повторяющихся записей."""
 
 import json
 import re
 from collections import Counter
-
 from .ocr import extract_pairs, recognize
 
 PAIR = ("name", "value")
 FULL = PAIR + ("unit", "reference")
-
 
 def load_documents(folder, ids):
     docs = {}
@@ -30,7 +28,6 @@ def load_documents(folder, ids):
         raise ValueError(f"Неполный набор документов в {folder.name}")
     return docs
 
-
 def clean(field, text):
     if text is None:
         return None
@@ -41,16 +38,14 @@ def clean(field, text):
         text = re.sub(r"(?<=\d)\s*-\s*(?=\d)", "-", text)
     return text
 
-
 def score(gold, pred, fields, normalize=False):
-    """Строгое взаимно однозначное совпадение внутри страницы с учётом повторов."""
+    """Строгое взаимно однозначное совпадение внутри страницы с учетом повторов."""
 
     def rows(doc):
         return Counter(tuple(clean(k, r[k]) if normalize else r[k] for k in fields) for r in doc)
 
     tp = sum((rows(gold) & rows(pred)).values())
     return Counter(tp=tp, fp=len(pred) - tp, fn=len(gold) - tp)
-
 
 def metrics(c):
     tp, fp, fn = c["tp"], c["fp"], c["fn"]
@@ -65,9 +60,8 @@ def metrics(c):
         f1=round(200 * tp / (2 * tp + fp + fn), 2) if 2 * tp + fp + fn else None,
     )
 
-
 def evaluate_vision(paths, gold):
-    """Один запуск OCR на страницу, два разбора тех же блоков. Возвращаем только счётчики."""
+    """Один запуск OCR на страницу, два разбора тех же блоков. Возвращаем только счетчики."""
     scores, timings = [], []
     for path in paths:
         page = recognize(path.read_bytes())
@@ -86,7 +80,6 @@ def evaluate_vision(paths, gold):
             scores.append(dict(image_id=image_id, model=model, **counts))
     return scores, timings
 
-
 def edit_distance(reference: str, predicted: str) -> int:
     """Расстояние Левенштейна, одна строка матрицы в памяти."""
     previous = list(range(len(predicted) + 1))
@@ -96,7 +89,6 @@ def edit_distance(reference: str, predicted: str) -> int:
             current.append(min(current[-1] + 1, previous[j] + 1, previous[j - 1] + (a != b)))
         previous = current
     return previous[-1]
-
 
 def table_counts(gold, pred):
     """Сводка для сравнения OCR без сохранения самих медицинских результатов."""

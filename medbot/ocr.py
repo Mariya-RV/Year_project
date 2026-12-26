@@ -11,7 +11,6 @@ from pathlib import Path
 
 CELL = re.compile(r"[HL↑↓*+!\s]*([<>≤≥]?\s*-?\d+(?:[.,]\d+)?)[HL↑↓*+!%\s]*", re.I)
 
-
 def extract_pairs(boxes, *, strip_colon=True):
     """Базовая эвристика, без эталона и словаря показателей."""
     if not boxes:
@@ -27,7 +26,7 @@ def extract_pairs(boxes, *, strip_colon=True):
             numbers.append((b, match[1].strip()))
     if not numbers:
         return []
-    # Столбец результатов содержит много чисел с близкой координатой x.
+   
     center = max(
         (b["x"] for b, _ in numbers), key=lambda x: sum(abs(c["x"] - x) < 0.055 for c, _ in numbers)
     )
@@ -48,17 +47,14 @@ def extract_pairs(boxes, *, strip_colon=True):
         answers.append({"name": name.strip().rstrip(":").strip(), "value": value})
     return answers
 
-
 class VisionError(RuntimeError):
     """Системный OCR недоступен либо вернул некорректный результат."""
-
 
 def vision_available():
     return sys.platform == "darwin" and shutil.which("swift") is not None
 
-
 def recognize(image: bytes) -> dict:
-    """Передаём байты через stdin. Текст документа не попадает в логи."""
+    """Передаем байты через stdin. Текст документа не попадает в логи."""
     if not vision_available():
         raise VisionError("Для OCR нужны macOS и Swift.")
     command = [
@@ -77,7 +73,6 @@ def recognize(image: bytes) -> dict:
         raise TimeoutError("Превышено время ожидания OCR.") from exc
     except (OSError, subprocess.CalledProcessError, ValueError) as exc:
         raise VisionError("Не удалось запустить Apple Vision.") from exc
-
 
 def extract(image: bytes) -> list[dict[str, str]]:
     return extract_pairs(recognize(image)["boxes"])
